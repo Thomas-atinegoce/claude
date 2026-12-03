@@ -7,8 +7,8 @@ body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;col
 #vf{width:100%;border:0;display:none;height:100vh}
 #reco{max-width:900px;margin:0 auto;padding:6px 16px 40px}
 #reco:empty{display:none}
-#reco h2{font-size:19px;margin:0 0 10px;color:var(--v);font-weight:600}
-.rg{display:flex;flex-wrap:wrap;gap:16px}
+#reco h2{text-align:center;font-size:19px;margin:6px 0 14px;color:var(--v);font-weight:600}
+.rg{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
 #reco a{display:block;flex:0 0 260px;width:260px;max-width:100%;border:1px solid var(--b);border-radius:8px;overflow:hidden;text-decoration:none;background:#fff}
 #reco a:hover{border-color:var(--v)}
 #reco img{width:100%;display:block;aspect-ratio:210/297;object-fit:contain;background:#fff}
@@ -25,7 +25,8 @@ const LBL={"granit-boucharde-tragal":"Granit"};
 const FIX={gres:"grès",pave:"pavé",beton:"béton",cystal:"crystal"};
 const label=s=>{if(LBL[s])return LBL[s];const w=s.split("-").map(x=>FIX[x]||x).join(" ");return w.charAt(0).toUpperCase()+w.slice(1)};
 const $=id=>document.getElementById(id);
-function fit(){const f=$("vf");try{f.style.height="0px";const d=f.contentDocument;f.style.height=Math.ceil(d.documentElement.scrollHeight)+"px"}catch(e){f.style.height="100vh"}}
+function fit(){const f=$("vf");try{const d=f.contentDocument;if(!d.getElementById("ati-fix")){const st=d.createElement("style");st.id="ati-fix";st.textContent="html,body{background:#fff!important;margin:0!important}.pg{max-width:1240px!important;margin:0 auto!important}";d.head.appendChild(st)}
+f.style.height="0px";const pg=d.querySelectorAll(".pg");let h=0;pg.forEach(e=>{h=Math.max(h,e.getBoundingClientRect().bottom+d.defaultView.scrollY)});f.style.height=Math.ceil(h||d.documentElement.scrollHeight)+"px"}catch(e){f.style.height="100vh"}}
 window.addEventListener("resize",()=>{if($("vf").style.display==="block")fit()});
 const CNT="https://script.google.com/macros/s/AKfycbz6PPLln34M0pqyI7kJbL3mhPZepoz2jdiBS6IqTfCEjHZ-puJ_l-nC0JKyNMweUEo/exec";
 let first=true;
