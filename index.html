@@ -11,7 +11,7 @@ body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;col
 .rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 #reco a{display:block;border:1px solid var(--b);border-radius:8px;overflow:hidden;text-decoration:none;background:#fff}
 #reco a:hover{border-color:var(--v)}
-#reco img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+#reco img{width:100%;display:block;aspect-ratio:210/297;object-fit:contain;background:#fff}
 #reco span{display:block;padding:12px 14px;font-size:17px;font-weight:600;color:var(--v)}
 #list{max-width:600px;margin:0 auto;padding:24px 16px}
 #list h1{font-size:19px;color:var(--v)}#list a{display:block;padding:7px 0;color:var(--t);text-decoration:none;border-bottom:1px solid var(--b)}
@@ -20,6 +20,7 @@ body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;col
 <script>
 const FICHES=["ardoise-espagne", "ardosia-bresil", "beton-mortier", "cystal", "gneiss", "granit-boucharde-tragal", "gres-beige", "gres-brun", "gres-gris-kandla", "gres-toskana", "kota", "luzerne", "pallasca", "parement-decor", "parement-naturel", "parement-opus", "pave-alkern", "pave-kann", "pierre-bleue", "pilat", "schiste-portugal", "sinai-pearl", "tandur-gris", "tandur-ocre", "travertin-beige", "travertin-bleu", "travertin-chocolat", "travertin-gris", "travertin-rose"];
 const RECO={"ardoise-espagne": ["ardosia-bresil", "schiste-portugal"], "ardosia-bresil": ["ardoise-espagne", "schiste-portugal"], "schiste-portugal": ["ardosia-bresil", "ardoise-espagne"], "cystal": ["pierre-bleue"], "granit-boucharde-tragal": ["tandur-gris", "tandur-ocre"], "gres-beige": ["tandur-ocre"], "gres-brun": ["gres-toskana"], "gres-gris-kandla": ["tandur-gris", "pallasca"], "gres-toskana": ["gres-gris-kandla", "gres-brun", "gres-beige"], "kota": ["ardosia-bresil", "pallasca"], "pallasca": ["kota", "ardosia-bresil"], "parement-naturel": ["parement-opus"], "parement-opus": ["parement-naturel"], "pave-alkern": ["pave-kann"], "pave-kann": ["pave-alkern"], "pilat": ["sinai-pearl"], "sinai-pearl": ["pilat"], "tandur-gris": ["granit-boucharde-tragal", "gres-gris-kandla"], "tandur-ocre": ["gres-beige", "granit-boucharde-tragal"]};
+const TH="thumbs-fiche";
 const LBL={"granit-boucharde-tragal":"Granit"};
 const FIX={gres:"grès",pave:"pavé",beton:"béton",cystal:"crystal"};
 const label=s=>{if(LBL[s])return LBL[s];const w=s.split("-").map(x=>FIX[x]||x).join(" ");return w.charAt(0).toUpperCase()+w.slice(1)};
@@ -36,7 +37,7 @@ function route(){
   const list=(RECO[h]||[]).filter(s=>FICHES.includes(s));
   if(list.length){const t=document.createElement("h2");t.textContent="Vous aimerez aussi";box.appendChild(t);
    const g=document.createElement("div");g.className="rg";
-   list.forEach(s=>{const a=document.createElement("a");a.href="#"+s;const i=document.createElement("img");i.src="thumbs/"+s+".jpg";i.alt="";const p=document.createElement("span");p.textContent=label(s);a.appendChild(i);a.appendChild(p);g.appendChild(a)});box.appendChild(g)}
+   list.forEach(s=>{const a=document.createElement("a");a.href="#"+s;const i=document.createElement("img");i.src=TH+"/"+s+".jpg";i.alt="";const p=document.createElement("span");p.textContent=label(s);a.appendChild(i);a.appendChild(p);g.appendChild(a)});box.appendChild(g)}
   window.scrollTo(0,0);
  }else{
   f.style.display="none";f.removeAttribute("src");l.style.display="block";l.textContent="";
