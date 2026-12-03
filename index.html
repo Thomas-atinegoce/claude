@@ -27,10 +27,14 @@ const label=s=>{if(LBL[s])return LBL[s];const w=s.split("-").map(x=>FIX[x]||x).j
 const $=id=>document.getElementById(id);
 function fit(){const f=$("vf");try{f.style.height="0px";const d=f.contentDocument;f.style.height=Math.ceil(d.documentElement.scrollHeight)+"px"}catch(e){f.style.height="100vh"}}
 window.addEventListener("resize",()=>{if($("vf").style.display==="block")fit()});
+const CNT="https://script.google.com/macros/s/AKfycbz6PPLln34M0pqyI7kJbL3mhPZepoz2jdiBS6IqTfCEjHZ-puJ_l-nC0JKyNMweUEo/exec";
+let first=true;
+function hit(f,src){try{fetch(CNT+"?f="+encodeURIComponent(f)+"&s="+src,{mode:"no-cors",keepalive:true})}catch(e){}}
 function route(){
  const h=location.hash.slice(1),f=$("vf"),box=$("reco"),l=$("list");
  box.textContent="";
  if(h&&FICHES.includes(h)){
+  hit(h,first?"qr":"reco");first=false;
   l.style.display="none";f.style.display="block";document.title=label(h)+" – ATI Négoce";
   f.onload=()=>{fit();setTimeout(fit,300);setTimeout(fit,1200)};
   f.src="fiches/"+h+".html";
