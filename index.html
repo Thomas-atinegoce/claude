@@ -7,12 +7,12 @@ body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;col
 #vf{width:100%;border:0;display:none;height:100vh}
 #reco{max-width:900px;margin:0 auto;padding:6px 16px 40px}
 #reco:empty{display:none}
-#reco h2{font-size:16px;margin:0 0 10px;color:var(--v);font-weight:600}
-.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+#reco h2{font-size:19px;margin:0 0 10px;color:var(--v);font-weight:600}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 #reco a{display:block;border:1px solid var(--b);border-radius:8px;overflow:hidden;text-decoration:none;background:#fff}
 #reco a:hover{border-color:var(--v)}
-#reco img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
-#reco span{display:block;padding:8px 10px;font-size:14px;font-weight:600;color:var(--v)}
+#reco img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+#reco span{display:block;padding:12px 14px;font-size:17px;font-weight:600;color:var(--v)}
 #list{max-width:600px;margin:0 auto;padding:24px 16px}
 #list h1{font-size:19px;color:var(--v)}#list a{display:block;padding:7px 0;color:var(--t);text-decoration:none;border-bottom:1px solid var(--b)}
 </style></head><body>
@@ -24,12 +24,14 @@ const LBL={"granit-boucharde-tragal":"Granit"};
 const FIX={gres:"grès",pave:"pavé",beton:"béton",cystal:"crystal"};
 const label=s=>{if(LBL[s])return LBL[s];const w=s.split("-").map(x=>FIX[x]||x).join(" ");return w.charAt(0).toUpperCase()+w.slice(1)};
 const $=id=>document.getElementById(id);
+function fit(){const f=$("vf");try{f.style.height="0px";const d=f.contentDocument;f.style.height=Math.ceil(d.documentElement.scrollHeight)+"px"}catch(e){f.style.height="100vh"}}
+window.addEventListener("resize",()=>{if($("vf").style.display==="block")fit()});
 function route(){
  const h=location.hash.slice(1),f=$("vf"),box=$("reco"),l=$("list");
  box.textContent="";
  if(h&&FICHES.includes(h)){
   l.style.display="none";f.style.display="block";document.title=label(h)+" – ATI Négoce";
-  f.onload=()=>{try{f.style.height="0px";f.style.height=f.contentDocument.documentElement.scrollHeight+"px"}catch(e){}};
+  f.onload=()=>{fit();setTimeout(fit,300);setTimeout(fit,1200)};
   f.src="fiches/"+h+".html";
   const list=(RECO[h]||[]).filter(s=>FICHES.includes(s));
   if(list.length){const t=document.createElement("h2");t.textContent="Vous aimerez aussi";box.appendChild(t);
