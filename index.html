@@ -22,11 +22,13 @@ html{-webkit-text-size-adjust:100%}
 <div id="list"></div><iframe id="vf" scrolling="no" title="Fiche produit"></iframe><div id="reco"></div>
 <script>
 const FICHES=["ardoise-espagne", "ardosia-bresil", "beton-mortier", "cystal", "gneiss", "granit-boucharde-tragal", "gres-beige", "gres-brun", "gres-gris-kandla", "gres-toskana", "kota", "luzerne", "pallasca", "parement-decor", "parement-naturel", "parement-opus", "pave-alkern", "pave-kann", "pierre-bleue", "pilat", "schiste-portugal", "sinai-pearl", "tandur-gris", "tandur-ocre", "travertin-beige", "travertin-bleu", "travertin-chocolat", "travertin-gris", "travertin-rose", "artwood-bois", "aspen-pierre", "davos-pierre", "deepstone-pierre", "eiche-bois", "elysian-pierre", "elysian-travertini-pierre", "glocal-metal", "glow-metal", "keystone-metal", "khroma-metal", "landstone-pierre", "le-briccole-bois", "lounge-pierre", "lumiere-rustique", "materia-rustique", "nordicwood-bois", "norgestone-pierre", "norr-pierre", "open-metal", "reconcrete-metal", "regea-pierre", "stone-box-dolomia-pierre", "stone-box-giava-pierre", "stone-box-paved-pierre", "stone-box-urbe-pierre", "thermae-pierre"];
+const ACC=["basalte", "bordure", "boule-decoration", "brasero", "eclairage-exterieur", "gabion", "gazon", "luminaire", "pannaux-corten", "plot-cerame", "plot-pierre-naturelle", "pot-corten", "poteaux", "produit-complementaire", "produit-entretien", "produit-mise-en-oeuvre", "totem-lumineux", "traverse-bois", "ventouse"];
 const CER=["artwood-bois", "aspen-pierre", "davos-pierre", "deepstone-pierre", "eiche-bois", "elysian-pierre", "elysian-travertini-pierre", "glocal-metal", "glow-metal", "keystone-metal", "khroma-metal", "landstone-pierre", "le-briccole-bois", "lounge-pierre", "lumiere-rustique", "materia-rustique", "nordicwood-bois", "norgestone-pierre", "norr-pierre", "open-metal", "reconcrete-metal", "regea-pierre", "stone-box-dolomia-pierre", "stone-box-giava-pierre", "stone-box-paved-pierre", "stone-box-urbe-pierre", "thermae-pierre"];
 const RECO={"ardoise-espagne": ["ardosia-bresil", "schiste-portugal"], "ardosia-bresil": ["ardoise-espagne", "schiste-portugal"], "schiste-portugal": ["ardosia-bresil", "ardoise-espagne"], "cystal": ["pierre-bleue"], "granit-boucharde-tragal": ["tandur-gris", "tandur-ocre"], "gres-beige": ["tandur-ocre"], "gres-brun": ["gres-toskana"], "gres-gris-kandla": ["tandur-gris", "pallasca"], "gres-toskana": ["gres-gris-kandla", "gres-brun", "gres-beige"], "kota": ["ardosia-bresil", "pallasca"], "pallasca": ["kota", "ardosia-bresil"], "parement-naturel": ["parement-opus"], "parement-opus": ["parement-naturel"], "pave-alkern": ["pave-kann"], "pave-kann": ["pave-alkern"], "pilat": ["sinai-pearl"], "sinai-pearl": ["pilat"], "tandur-gris": ["granit-boucharde-tragal", "gres-gris-kandla"], "tandur-ocre": ["gres-beige", "granit-boucharde-tragal"]};
+FICHES.push(...ACC);
 const TH="thumbs-fiche";
 const LBL={"granit-boucharde-tragal":"Granit"};
-const FIX={gres:"grès",pave:"pavé",beton:"béton",cystal:"crystal"};
+const FIX={gres:"grès",pave:"pavé",beton:"béton",cystal:"crystal",decoration:"décoration",eclairage:"éclairage",exterieur:"extérieur",cerame:"céramique",complementaire:"complémentaire",oeuvre:"œuvre"};
 const label=s=>{if(LBL[s])return LBL[s];if(CER.includes(s))s=s.replace(/-(pierre|bois|metal|rustique)$/,"");const w=s.split("-").map(x=>FIX[x]||x).join(" ");return w.charAt(0).toUpperCase()+w.slice(1)};
 const $=id=>document.getElementById(id);
 function fit(){const f=$("vf");try{const d=f.contentDocument;if(!d.getElementById("ati-fix")){const st=d.createElement("style");st.id="ati-fix";st.textContent="html,body{background:#fff!important;margin:0!important;width:100%!important;max-width:100%!important;overflow-x:hidden!important}.pg{max-width:1240px!important;width:100%!important;margin:0 auto!important}";d.head.appendChild(st)}
@@ -52,8 +54,9 @@ function route(){
   f.style.display="none";f.removeAttribute("src");l.style.display="block";l.textContent="";
   const t=document.createElement("h1");t.textContent="Fiches produits – ATI Négoce";l.appendChild(t);
   const add=arr=>arr.slice().sort((a,b)=>label(a).localeCompare(label(b),"fr")).forEach(s=>{const a=document.createElement("a");a.href="#"+s;a.textContent=label(s);l.appendChild(a)});
-  add(FICHES.filter(s=>!CER.includes(s)));
+  add(FICHES.filter(s=>!CER.includes(s)&&!ACC.includes(s)));
   const h2=document.createElement("h1");h2.textContent="Dalles céramiques";h2.style.marginTop="28px";l.appendChild(h2);add(CER);
+  const h3=document.createElement("h1");h3.textContent="Accessoires";h3.style.marginTop="28px";l.appendChild(h3);add(ACC);
  }
 }
 window.addEventListener("hashchange",route);route();
